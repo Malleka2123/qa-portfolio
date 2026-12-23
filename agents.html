@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Multi-Agent Ticket Routing · Malleka Mohammad</title>
+<meta name="description" content="Malleka Mohammad's interactive CrewAI case study. Route a support ticket and see when Python checks override an agent recommendation."><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f2;color:#132c40;font:16px/1.55 system-ui,sans-serif}main,header,footer{max-width:1100px;margin:auto;padding:0 5%}header,footer,nav,.row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}header,footer{padding-block:23px}header{border-bottom:1px solid #cdd7d5}a{color:#00675f;font-weight:650;text-underline-offset:4px}nav{font-size:14px}small,.eyebrow,th{font:700 12px/1.6 monospace;text-transform:uppercase;letter-spacing:1.3px;color:#00675f}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.13;letter-spacing:-.04em}h1{font-size:clamp(40px,6.4vw,74px);margin:10px 0 20px}h2{font-size:clamp(26px,4vw,36px);margin:7px 0 16px}h3{font-size:21px;margin:7px 0 12px}section{padding:38px 0;border-bottom:1px solid #cdd7d5}.lead{font-size:clamp(18px,2vw,22px);max-width:800px}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.tags span{background:#deebe5;padding:5px 12px;border-radius:20px;font-size:14px}.demo{background:#10293e;color:#f5fbff;border-radius:20px;padding:clamp(16px,3vw,32px);margin-top:22px}.demo small,.demo a{color:#86e8cb}.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:20px}.grid>*{min-width:0}button,textarea,select{font:inherit;border-radius:8px;padding:10px;max-width:100%}select,textarea{background:#1a394f;border:1px solid #7492a4;color:white}textarea{display:block;width:100%;resize:vertical;margin:8px 0 18px;min-height:88px}button{border:0;cursor:pointer;color:#0f3342;background:#92efcf;font-weight:650}button:hover{background:#c6f9ed}input{accent-color:#83e8bf;width:17px;height:17px;vertical-align:middle;margin:0 8px 0 0}label{display:block;padding:4px 0}.demo label,.hint,.match{font-size:14px}.hint{color:#c2d9e7;margin:10px 0}.match{display:flex;justify-content:space-between;gap:8px}.bar{height:6px;background:#345268;margin:6px 0 12px;border-radius:8px}.bar div{height:100%;background:#81dfc2;border-radius:8px}.decision{background:#e1f8ee;color:#112e40;padding:18px;border-radius:12px;margin-top:20px}.decision small{color:#006354}.decision h3:first-letter,.match span:first-letter{text-transform:uppercase}.decision p{font-size:15px;margin-top:9px}.trace{border-top:1px solid #426076;margin-top:22px;padding-top:16px}.trace div{margin:6px 0;font-size:15px}.trace b{display:inline-block;color:#92efcf;min-width:68px}.trace b.stop{color:#ffd492}.quiet{color:#456075;font-size:15px;margin-top:12px}.step{border-top:2px solid #8bbdb2;padding-top:14px}.callout{margin-top:24px;background:#e0eee9;border-left:4px solid #00726b;padding:18px}.table{overflow:auto;margin-top:18px}table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}td,th{padding:11px 8px;border-bottom:1px solid #ccd7d8}td button{background:transparent;color:#00675f;text-align:left;padding:2px;text-decoration:underline}pre{background:#10293e;color:#d2fff1;overflow:auto;padding:18px;border-radius:10px;font-size:14px}summary{cursor:pointer;font-weight:650}details{margin-top:20px}footer{font-size:14px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e89d29} @media(max-width:700px){.grid{grid-template-columns:1fr;gap:20px}section{padding:26px 0}nav{gap:12px}.demo{margin-inline:-2%}td,th{padding:9px 5px;font-size:13px}}@media print{.grid{grid-template-columns:1fr 1fr}body{background:white;font-size:12px}section{padding:16px 0}.demo,.step,tr{break-inside:avoid}*{print-color-adjust:exact}nav,button#reset{display:none}}
+
+.demo select{width:100%;font-size:15px}.demo select:disabled{opacity:.65}.demo fieldset{border:0;padding:0;margin:16px 0}.demo legend{padding:0;margin-bottom:6px}.demo label{cursor:pointer;font-size:15px}.demo input{margin-right:10px}.demo .row{gap:10px}.demo blockquote{font-size:20px;margin:14px 0;padding-left:14px;border-left:3px solid #8ae8ce}.flow{list-style:none;padding:0;margin:0}.flow li{display:grid;grid-template-columns:29px 1fr;gap:12px;position:relative;padding-bottom:17px}.flow li:before{content:'';position:absolute;border-left:1px solid #72929d;left:14px;top:27px;bottom:0}.flow li:last-child:before{display:none}.flow i{font:600 14px/28px monospace;text-align:center;border-radius:50%;width:28px;height:28px;background:#96efd2;color:#122940}.flow strong{line-height:28px}.flow p{color:#cfdee8;font-size:14px}.flow .skip i{background:#466076;color:#fff}.flow .stop i{background:#ffd69d}.decision{margin:0}.review{background:#ffebcf}.decision small{color:#1c524d}.decision h3{font-size:26px}.demo details pre{background:#0a1e30;white-space:pre-wrap;overflow-wrap:anywhere}.demo .grid{margin-top:22px}.demo .options{display:grid;grid-template-columns:1fr 1fr;gap:3px 8px}.demo .options label{padding:7px 0}.demo .options input{margin-left:0}.demo summary{color:#9cf5d7}#demo{scroll-margin-top:8px}h1{font-size:clamp(37px,5.7vw,63px)}.lead{max-width:850px}.mini{font-size:14px;color:#d3e4ed}.demo select{min-width:0}.demo legend,.demo .cap{font:bold 12px/1.6 monospace;text-transform:uppercase;letter-spacing:1px;color:#8ce7ca}.demo .cap{margin:12px 0 5px}.demo button{font-size:14px}#reset{background:transparent;color:white;border:1px solid #71909e}.demo .hint{margin-bottom:0}table{min-width:520px}a{overflow-wrap:anywhere}@media(max-width:420px){.demo .options{grid-template-columns:1fr}h1{font-size:36px}}
+</style></head><body>
+<header><strong>Malleka Mohammad</strong><nav><a href="#demo">Try the demo</a><a href="#design">Architecture</a><a href="#cases">Test cases</a><a href="https://github.com/Malleka2123/agentic-ai-orchestrator">GitHub ↗</a></nav></header>
+<main><section><small>Applied AI &nbsp; / &nbsp; Independent engineering project</small>
+<h1>Multi-Agent Ticket Routing</h1>
+<p class="lead">A customer reports a duplicate charge. The order history shows a refund. Should the ticket still go to billing?</p>
+<p style="margin-top:14px">I built a Python service that checks order events before routing support requests. Two CrewAI agents can propose a handoff. Python checks whether the evidence supports it.</p>
+<div class="tags"><span>Python</span><span>CrewAI</span><span>FastAPI</span><span>Pydantic</span><span>pytest</span></div></section>
+<section id="demo"><small>01 &nbsp; / &nbsp; Interactive demo</small><h2>Route a support ticket</h2>
+<p>Start with the duplicate charge. Select <b>Refund recorded</b> to see why the system stops before either agent runs.</p>
+<div class="demo"><div class="row"><small>Browser simulation · Synthetic data</small><button id="reset">Reset demo</button></div>
+<div class="grid"><div>
+<label class="cap" for="sample">Support ticket</label><select id="sample"><option value="1">T-102 · Duplicate charge</option><option value="0">T-101 · Shipping delay</option><option value="2">T-103 · Refunded charge</option><option value="3">T-104 · Missing event</option></select>
+<blockquote id="message"></blockquote>
+<fieldset><legend>Recorded order events</legend><div class="options">
+<label><input type="checkbox" id="duplicate_charge">Duplicate charge</label><label><input type="checkbox" id="refunded">Refund recorded</label>
+<label><input type="checkbox" id="carrier_delay">Carrier delay</label><label><input type="checkbox" id="delivered">Delivered</label></div></fieldset>
+<label for="mode" class="cap">Routing method</label><select id="mode"><option value="crew">Two agents · CrewAI simulation</option><option value="rules">Rules only · FastAPI baseline</option></select>
+<label for="fault" class="cap">Simulated agent response</label><select id="fault"><option value="normal">Consistent with evidence</option><option value="wrong">Wrong queue</option><option value="invented">Unsupported event</option><option value="invalid">Missing required fields</option><option value="timeout">Provider timeout</option></select>
+<p class="hint" id="explain"></p></div>
+<div><ol id="flow" class="flow"></ol><div id="decision" aria-live="polite" class="decision"></div></div></div>
+<details><summary>Inspect the ticket, proposal and output</summary><pre id="json"></pre></details></div>
+<p class="quiet">This page simulates both paths locally. It makes no model calls, sends no customer data and changes no orders. The Python project runs CrewAI through the optional command-line mode.</p></section>
+<section id="design"><small>02 &nbsp; / &nbsp; Architecture</small><h2>How the handoff works</h2>
+<div class="grid"><div class="step"><small>01 / Python event check</small><h3>Read the order history first</h3><p>I defined a ticket schema with Pydantic. If the record has no actionable event or contains different event types, the service sends it for review. Repeated copies of the same event count as one signal.</p></div>
+<div class="step"><small>02 / CrewAI agent one</small><h3>Extract the evidence</h3><p>The evidence analyst reads event IDs from the order record. A customer saying “I was charged twice” cannot establish a duplicate charge on its own.</p></div>
+<div class="step"><small>03 / CrewAI agent two</small><h3>Propose a queue</h3><p>The routing planner receives the analyst’s findings and returns a queue, evidence IDs and a short internal summary. The agent has no authority to issue a refund or contact the customer.</p></div>
+<div class="step"><small>04 / Application checks</small><h3>Verify the proposal</h3><p>Pydantic checks the response format. Python then compares both the queue and event IDs with the original record. A mismatch, invalid response or timeout sends the ticket for review without a draft.</p></div></div>
+<div class="callout"><b>Why keep a rules-only path?</b><p>Two event types are easy to route with explicit rules. I kept that implementation as a repeatable baseline so I could evaluate agent behavior and exercise failure handling without a live model.</p></div></section>
+<section id="cases"><small>03 &nbsp; / &nbsp; Evaluation</small><h2>Replay the decisions</h2><p>Choose a scenario to load it in the demo. The first four use the repository’s sample tickets. The remaining cases simulate failures in the agent response.</p>
+<div class="table"><table><thead><tr><th>Scenario</th><th>Expected queue</th><th>Demo result</th></tr></thead><tbody id="rows"></tbody></table></div><p class="quiet" id="count"></p>
+<p style="margin-top:14px">These checks cover routing behavior on synthetic inputs. Model quality and real customer outcomes would require a separate evaluation.</p></section>
+<section><small>04 &nbsp; / &nbsp; Reproduce the project</small><h2>Run the Python implementation</h2><p>From the <a href="https://github.com/Malleka2123/agentic-ai-orchestrator">project repository</a>, use Python 3.12 in a virtual environment. The FastAPI endpoint <b>POST /route</b> uses the rules-only planner.</p>
+<pre>python -m pip install -r requirements.txt
+python -m pytest -q
+python -m uvicorn app:app</pre>
+<details><summary>Run the optional two-agent workflow</summary><p>Set OPENAI_API_KEY locally and use only synthetic data. This command sends the example to a model provider and may incur costs.</p><pre>python -m pip install -r requirements-crew.txt
+python app.py --crew</pre></details></section>
+<section><h2>Work with me</h2><p>I’m open to contract roles in applied AI, Python development, intelligent automation and quality engineering. <a href="https://www.linkedin.com/in/malleka-mohammad">Connect on LinkedIn ↗</a></p></section></main>
+<footer><b>Malleka Mohammad</b><a href="rca.html">Root Cause Analyzer ↗</a><a href="https://malleka2123.github.io/qa-portfolio/">Full portfolio ↗</a><a href="https://github.com/Malleka2123">GitHub ↗</a></footer>
+<script>
+const tickets=[
+  {"ticket":"T-101","message":"Where is my parcel?","events":["carrier_delay"]},
+  {"ticket":"T-102","message":"My payment appears twice.","events":["duplicate_charge"]},
+  {"ticket":"T-103","message":"Please check my invoice.","events":["duplicate_charge","refunded"]},
+  {"ticket":"T-104","message":"My parcel never arrived.","events":[]}
+]
+;
+
+const keys=['duplicate_charge','refunded','carrier_delay','delivered'];
+const routes={duplicate_charge:'billing',carrier_delay:'shipping'};
+function evaluateTicket(t,mode,fault){
+ const unique=[...new Set(t.events)],event=unique[0],expected=routes[event],crew=mode==='crew';
+ const steps=[];let proposal=null;
+ const step=(title,body,status='')=>steps.push({title,body,status});
+ const review=(reason,detail)=>({steps,proposal,detail,output:{ticket:t.ticket,queue:'review',reason,draft:null}});
+ const none=!unique.some(k=>routes[k]);
+ if(none||unique.length!==1){
+  const detail=none?'The order has no recorded delay or duplicate charge. A support specialist needs more evidence.':'The record contains multiple event types. A specialist should check whether the issue is already resolved.';
+  step('Order history',unique.join(' + ')||'No events recorded','stop');
+  if(crew){step('Evidence analyst','Skipped before model execution.','skip');step('Routing planner','No proposal requested.','skip')}
+  else step('Rules planner','Skipped before routing.','skip');
+  step('Validation','No proposal to validate.','skip');
+  return review(none?'No actionable event':'Mixed or potentially resolved events',detail);
+ }
+ step('Order history','One actionable event type: '+event+'.');
+ if(!crew)fault='normal';
+ if(crew)step('Evidence analyst',fault==='timeout'?'No completed agent output available.':'Extracted '+event+' from the order record.',fault==='timeout'?'stop':'');
+ const title=crew?'Routing planner':'Rules planner';
+ if(fault==='invalid'||fault==='timeout'){
+  proposal=fault==='invalid'?{}:null;
+  step(title,fault==='timeout'?'Provider timed out.':'Returned an empty object.','stop');
+  step('Validation',fault==='timeout'?'No response to check.':'Required proposal fields are missing.','stop');
+  return review('Planner output unavailable or invalid','The service cannot verify a handoff. No draft is forwarded.');
+ }
+ const route=fault==='wrong'?(expected==='billing'?'shipping':'billing'):expected;
+ const evidence=fault==='invented'?['invented']:[event];
+ proposal={route,evidence,summary:crew?'Review recorded event: '+event+'.':'Recorded signals: '+event};
+ step(title,'Proposed '+route+' using '+evidence[0]+'.');
+ if(route!==expected||evidence[0]!==event){
+  step('Validation',route!==expected?'The proposed queue conflicts with the recorded event.':'The proposal cites an event absent from the record.','stop');
+  return review('Proposal does not match recorded evidence','The proposal passed the format check but failed the evidence check. The draft was discarded.');
+ }
+ step('Validation','The fields, event ID and queue agree with the record.');
+ return {steps,proposal,detail:route==='billing'?'A duplicate charge supports a billing handoff. No refund is issued.':'A carrier delay supports a shipping handoff. No delivery promise is made.',output:{ticket:t.ticket,queue:route,reason:event,draft:proposal.summary}};
+}
+const examples=[[0,'normal','shipping','Carrier delay'],[1,'normal','billing','Duplicate charge'],[2,'normal','review','Charge and refund'],[3,'normal','review','Missing order event'],[1,'wrong','review','Wrong queue'],[0,'invented','review','Unsupported event'],[0,'invalid','review','Incomplete proposal'],[1,'timeout','review','Provider timeout']];
+const el=id=>document.getElementById(id);
+function render(){
+ const t={...tickets[+el('sample').value],events:keys.filter(k=>el(k).checked)};
+ el('message').textContent='“'+t.message+'”';
+ const mode=el('mode').value,r=evaluateTicket(t,mode,el('fault').value);
+ const blocked=r.steps[0].status==='stop';
+ el('fault').disabled=blocked||mode==='rules';
+ el('explain').textContent=blocked?'The order needs review before planning. Select just a delay or duplicate charge to resume.':mode==='rules'?'This path uses rules and skips both agents.':'Try a wrong queue to see the final check reject a plausible handoff.';
+ el('flow').innerHTML=r.steps.map((s,i)=>'<li class="'+s.status+'"><i>'+(i+1)+'</i><div><strong>'+s.title+'</strong><p>'+s.body+'</p></div></li>').join('');
+ const q=r.output.queue;
+ el('decision').className='decision'+(q==='review'?' review':'');
+ el('decision').innerHTML='<small>Final routing decision</small><h3>'+(q==='review'?'Human review':q==='billing'?'Billing queue':'Shipping queue')+'</h3><p>'+r.detail+'</p>';
+ el('json').textContent=JSON.stringify({ticket:t,proposal:r.proposal,output:r.output},null,2);
+}
+function choose(i,f='normal',mode='crew'){
+ el('sample').value=String(i);keys.forEach(k=>el(k).checked=tickets[i].events.includes(k));
+ el('mode').value=mode;el('fault').value=f;render();
+}
+let passed=0;
+el('rows').innerHTML=examples.map(([i,f,q,name],n)=>{
+ const actual=evaluateTicket(tickets[i],'crew',f).output.queue;
+ if(actual===q)passed++;
+ return '<tr><td><button data-n="'+n+'">'+name+'</button></td><td>'+q+'</td><td>'+actual+(actual===q?' · Pass':' · Check')+'</td></tr>';
+}).join('');
+el('count').textContent=passed+' of '+examples.length+' example decisions match their expected queues in this browser simulation.';
+el('rows').onclick=e=>{if(e.target.dataset.n===undefined)return;const [i,f]=examples[+e.target.dataset.n];choose(i,f);el('demo').scrollIntoView();el('sample').focus({preventScroll:true})};
+el('sample').onchange=()=>choose(+el('sample').value,'normal',el('mode').value);
+el('reset').onclick=()=>choose(1);
+for(const k of [...keys,'mode','fault'])el(k).onchange=render;
+choose(1);
+</script></body></html>
